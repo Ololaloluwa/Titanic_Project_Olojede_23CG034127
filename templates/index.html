@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titanic Survival Prediction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background">
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    
+    <div class="container">
+        <h1>Titanic Survival Predictor</h1>
+        <p class="subtitle">Enter passenger details to predict survival probability</p>
+        
+        <form action="/" method="POST">
+            <div class="input-group">
+                <label for="pclass">Passenger Class</label>
+                <select name="pclass" id="pclass" required>
+                    <option value="" disabled selected>Select Class</option>
+                    <option value="1">1st Class (Upper)</option>
+                    <option value="2">2nd Class (Middle)</option>
+                    <option value="3">3rd Class (Lower)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="sex">Gender</label>
+                <select name="sex" id="sex" required>
+                    <option value="" disabled selected>Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label for="age">Age</label>
+                    <input type="number" name="age" id="age" min="0" max="100" step="0.1" placeholder="e.g. 29" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="fare">Fare ($)</label>
+                    <input type="number" name="fare" id="fare" min="0" step="0.01" placeholder="e.g. 50.00" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="embarked">Port of Embarkation</label>
+                <select name="embarked" id="embarked" required>
+                    <option value="" disabled selected>Select Port</option>
+                    <option value="C">Cherbourg</option>
+                    <option value="Q">Queenstown</option>
+                    <option value="S">Southampton</option>
+                </select>
+            </div>
+
+            <button type="submit">Predict Survival</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result {{ 'survived' if prediction_text == 'Survived' else 'died' }}">
+            <h2>Result: <span>{{ prediction_text }}</span></h2>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

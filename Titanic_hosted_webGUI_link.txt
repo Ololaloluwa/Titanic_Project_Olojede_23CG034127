@@ -1,0 +1,6 @@
+Name: [Your Name Here]
+Matric Number: [Your Matric No Here]
+Machine Learning Algorithm Used: Random Forest Classifier
+Model persistence method used: Joblib
+Live URL of the hosted application: [Link after deployment]
+GitHub repository link: [Link to GitHub repo]
